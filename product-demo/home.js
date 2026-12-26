@@ -3,7 +3,10 @@
 
 // All inputs are fictional. The only writable value is the minimum running time.
 const $ = id => document.getElementById(id);
-const text = (id, value) => { $(id).textContent = value; };
+function text(id, value) {
+  const el = $(id);
+  if (el.textContent !== value) el.textContent = value;
+}
 function node(tag, value) {
   const element = document.createElement(tag);
   element.textContent = value;
@@ -35,7 +38,11 @@ function compare(thresholds) {
   return {choices, thresholds, eligible};
 }
 
+let tableKey, tableLines;
 function drawTable() {
+  const key = [hours,hebrew,step >= 2].join(".");
+  if (key === tableKey) return tableLines;
+  tableKey = key;
   const thresholds = [hours,32,96,200];
   const labels = names();
   const papers = documents().map((label,index) => {
@@ -104,7 +111,7 @@ function drawTable() {
           "למכשיר "+name+" חסרות "+(hours-data[0])+" שעות סוללה.")).join(" ");
   text("findings", findings);
   text("references", t("Sources · ", "מקורות · ")+documents().join(" / "));
-  return rows;
+  return tableLines = rows;
 }
 
 function download() {
@@ -123,44 +130,109 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(url), 20000);
 }
 
-// Native capture sheets. Each has 14 columns × 10 rows at 20 samples/s.
+// Recorded native motion, 288 original 60 Hz samples per state. All captures use
+// the same clock. Traverse the sheet in both directions to avoid a reset jump.
 const frames = {};
 const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+const canvas = $("eye");
+const context = canvas.getContext("2d");
 let moving = !motionQuery.matches;
 let phase = 0;
-let frame = 0;
-let timer;
+let visible = true;
+let lastStamp = null;
+let elapsed = 0;
+let request = null;
+let lastFrame = -1;
+let activePhase = 0, previousPhase = 0, changedAt = 0;
+function sample(index, image) {
+  context.drawImage(image, index % 18 * 192, Math.floor(index / 18) * 192, 192,192,0,0,192,192);
+}
 function drawEye() {
-  const image = frames[phase];
-  if (!image?.naturalWidth) return;
-  const ctx = $("eye").getContext("2d");
-  const i = moving ? frame : 0;
-  ctx.clearRect(0,0,224,224);
-  ctx.drawImage(image,i%14*224,Math.floor(i/14)*224,224,224,0,0,224,224);
+  const target = frames[phase]?.naturalWidth ? phase : activePhase;
+  if (!frames[target]?.naturalWidth) return;
+  const position = Math.floor(elapsed * 60 / 1000) % 574;
+  const index = position <= 287 ? position : 574 - position;
+  if (activePhase !== target) {
+    previousPhase = activePhase;
+    activePhase = target;
+    changedAt = elapsed;
+  } else if (index === lastFrame) return;
+  lastFrame = index;
+  context.clearRect(0,0,192,192);
+  const mix = (elapsed - changedAt) / 200;
+  if (previousPhase !== activePhase && mix < 1 && frames[previousPhase]?.naturalWidth) {
+    // Blend corresponding captured states with premultiplied alpha.
+    context.globalAlpha = 1 - mix;
+    sample(index,frames[previousPhase]);
+    context.globalCompositeOperation = "lighter";
+    context.globalAlpha = mix;
+  }
+  sample(index,frames[activePhase]);
+  context.globalCompositeOperation = "source-over";
+  context.globalAlpha = 1;
+}
+function animate(stamp) {
+  if (lastStamp !== null) elapsed += Math.max(0, Math.min(100, stamp - lastStamp));
+  lastStamp = stamp;
+  drawEye();
+  request = requestAnimationFrame(animate);
 }
 function eyeMotion() {
-  clearInterval(timer);
   text("motion", moving ? t("Pause eye","עצירת העין") : t("Animate eye","הנעת העין"));
-  drawEye();
-  if (moving && !document.hidden && !$("documents").open) {
-    timer = setInterval(() => { frame = (frame+1)%140; drawEye(); },50);
+  const play = moving && visible && !document.hidden && !$("documents").open && !canvas.closest("[hidden]");
+  if (play && request === null) request = requestAnimationFrame(animate);
+  if (!play && request !== null) {
+    cancelAnimationFrame(request);
+    request = lastStamp = null;
   }
+  if (!moving && lastFrame === -1) drawEye();
 }
 for (const i of [0,1,3]) {
   const image = frames[i] = new Image();
-  image.onload = drawEye;
+  image.decoding = "async";
+  image.onload = () => image.decode().then(() => {
+    // Warm the first draw of each later state at load time. Decoding the
+    // WebP alone may still leave canvas upload on the first Start or Pause.
+    if (i && moving) {
+      const buffer = document.createElement("canvas");
+      buffer.width = buffer.height = 192;
+      buffer.getContext("2d").drawImage(image,0,0,192,192,0,0,192,192);
+      buffer.toBlob(() => {});
+    }
+    if (lastFrame === -1) drawEye();
+  }).catch(() => drawEye());
   image.src = "phase"+i+".webp";
+}
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    eyeMotion();
+  }).observe(canvas);
 }
 motionQuery.addEventListener("change", e => { moving = !e.matches; eyeMotion(); });
 $("motion").onclick = () => { moving = !moving; eyeMotion(); };
 document.addEventListener("visibilitychange", eyeMotion);
 
+
 // The browser's demonstration clock is separate from the Python policy samples.
 // Recovery is the two-observation gaming guard replay, even when manually selected.
 const cases = snapshot.cases;
 let mode, automatic, status, paused, step, work, hold, checkpoint, recovered;
+let timer = null;
 let stamp = performance.now();
+function taskClock() {
+  const run = status === "running" && !paused && !$("documents").open && !document.hidden;
+  if (run && timer === null) {
+    stamp = performance.now();
+    timer = setInterval(tick,100);
+  } else if (!run && timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+}
+document.addEventListener("visibilitychange", taskClock);
 function init(state = "ready") {
+  route = "home";
   mode = "normal"; automatic = true; status = state; paused = false;
   step = work = hold = 0; checkpoint = null; recovered = false;
   stamp = performance.now();
@@ -225,8 +297,7 @@ $("pause").onclick = () => { paused = !paused; render(); };
 $("cancel").onclick = () => { init("cancelled"); render(); $("start").focus(); };
 $("reset").onclick = () => { hours = 12; init(); render(); $("start").focus(); };
 $("view").onclick = () => {
-  $("report").focus({preventScroll:true});
-  $("report").scrollIntoView({block:"start"});
+  navigate("report");
 };
 $("download").onclick = download;
 $("lang").onclick = () => { hebrew = !hebrew; render(); };
@@ -235,9 +306,10 @@ $("sources").onclick = $("reopen").onclick = () => {
   text("error","");
   $("hours").removeAttribute("aria-invalid");
   $("documents").showModal();
+  taskClock();
   eyeMotion();
 };
-$("documents").onclose = eyeMotion;
+$("documents").onclose = () => { taskClock(); eyeMotion(); };
 $("close").onclick = () => $("documents").close();
 $("hours").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); $("apply").click(); } };
 $("apply").onclick = () => {
@@ -264,12 +336,11 @@ function render() {
   const free = running && !waiting && !paused;
   document.body.dataset.hold = paused || waiting;
   phase = free ? 1 : running ? 3 : 0;
-  eyeMotion();
   $("lang").lang = t("he","en");
   text("lang",t("עברית","English"));
   text("project",t("Project overview","עמוד הפרויקט"));
-  text("notice",t("Interactive demo · Synthetic data · Recorded Python decisions",
-    "הדגמה אינטראקטיבית · נתונים בדויים · החלטות שהוקלטו בהרצת Python"));
+  text("notice",t("Browser adaptation · Sample documents · Simulated workload",
+    "התאמת דפדפן · מסמכים לדוגמה · עומס מדומה"));
   text("title",t("Compare field recorders","השוואת מקליטי שטח"));
   text("ask",t("Compare both data sheets against the "+hours+" h field brief. Prepare a report in the background and keep my computer responsive.",
     "השווה את שני המפרטים לדרישות השטח, כולל "+hours+" שעות סוללה. הכן דוח ברקע בלי להפריע לעבודה שלי."));
@@ -281,7 +352,7 @@ function render() {
   text("view",t("View report","הצגת הדוח"));
   $("start").hidden = running;
   $("cancel").hidden = $("pause").hidden = !running;
-  $("view").hidden = $("report").hidden = !done;
+  $("view").hidden = !done;
   $("reset").hidden = status === "ready" && hours === 12 && automatic;
 
   drawTable();
@@ -361,6 +432,8 @@ function render() {
   text("decision",decision+" · "+t("Worker limit ","מכסת תהליכים ")+sample.workers);
   text("reason",explanations[mode]);
   const metrics = document.querySelector(".metrics");
+  if (metrics.dataset.sample !== mode+hebrew) {
+  metrics.dataset.sample = mode+hebrew;
   metrics.replaceChildren();
   for (const [label,value,unit] of [["CPU",sample.cpu,"%"],["GPU",sample.gpu,"%"],["RAM",sample.ram,"%"],[t("Temp.","חום"),sample.celsius,"°C"]]) {
     const box = document.createElement("div");
@@ -370,6 +443,7 @@ function render() {
     bar.value = value;
     box.append(node("span",label),node("b",value+unit),bar);
     metrics.append(box);
+  }
   }
   text("sourceLine",t("Simulated task and hardware · Local comparison in this tab · Recorded native Eye · No live model",
     "המשימה והחומרה מדומות · ההשוואה מחושבת בלשונית · העין צולמה מהרכיב המקורי · אין מודל פעיל"));
@@ -392,13 +466,111 @@ function render() {
     sample.reason,"Pause test · step "+trace.steps+" · "+trace.paused+" → "+trace.resumed+" · same checkpoint = "+trace.same_checkpoint].join(" / "));
   text("limits",t("A separate test returns QUEUE from admission while feedback still says RUN. The tour follows admission and scheduler output. Another test allows model reduction before the critical check. This workload requests no model.",
     "במקרה נפרד מנגנון הקבלה מורה על המתנה בתור (QUEUE) והמשוב עדיין מורה על ביצוע (RUN). ההדגמה פועלת לפי הקבלה והמתזמן. בבדיקה נוספת הקטנת מודל קודמת לבדיקת סף קריטי. משימה זו אינה דורשת מודל."));
+  taskClock();
+  updateShell(done,running);
   text("history", t("A November desktop trial used local Qwen to summarize a document and verified the saved output by reopening it. The three-document exercise here is a new example. The desktop assistant is under reconstruction.",
     "בניסוי שולחני בנובמבר מודל Qwen מקומי סיכם מסמך. התוצר נפתח מחדש לאימות לאחר שמירה. תרחיש שלושת המסמכים כאן הוא דוגמה חדשה. העוזר השולחני נמצא בשיקום."));
   text("issues",t("Reproduce all four open issues","שחזור ארבע הסוגיות הפתוחות"));
   text("code",t("Source code · MPL 2.0","קוד מקור · MPL 2.0"));
   text("media",t("Eye captures and presentation rights","זכויות בצילומי העין ובתצוגה"));
 }
+// The browser exposes just the routes that serve this exercise.
+let route = "home";
+const compact = matchMedia("(max-width: 1079px)");
+function showMenu(open) {
+  $("menu").setAttribute("aria-expanded",open);
+  $("rail").hidden = compact.matches && !open;
+}
+compact.addEventListener("change", () => showMenu(false));
+showMenu(false);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && compact.matches && !$("rail").hidden) {
+    showMenu(false);
+    $("menu").focus();
+  }
+});
+$("menu").onclick = () => showMenu($("rail").hidden);
+function navigate(to) {
+  route = to;
+  showMenu(false);
+  render();
+  scrollTo(0,0);
+  $("page").focus({preventScroll:true});
+}
+for (const key of ["home","chat","active","settings","report"]) {
+  $(key+"Nav").onclick = () => navigate(key);
+}
+$("filesNav").onclick = () => {
+  if (compact.matches) {
+    showMenu(false);
+    $("menu").focus();
+  }
+  $("sources").click();
+};
+$("chatSources").onclick = () => $("sources").click();
+$("chatAction").onclick = () => {
+  if (status === "done") navigate("report");
+  else if (status === "running") navigate("active");
+  else { navigate("home"); $("start").click(); }
+};
+$("theme").onclick = () => {
+  document.documentElement.classList.toggle("light");
+  render();
+};
+$("themeAction").onclick = () => $("theme").click();
+$("languageAction").onclick = () => $("lang").click();
+$("motionAction").onclick = () => { $("motion").click(); render(); };
+function updateShell(done,running) {
+  const routes = {
+    home:t("Home","בית"), chat:t("Conversation","שיחה"),
+    active:t("Active Work","עבודה פעילה"), settings:t("Settings","הגדרות"),
+    report:t("Report","דוח"), files:t("Files","קבצים")
+  };
+  text("today",t("Today","היום"));
+  text("space",t("Your space","המרחב שלך"));
+  text("menu",t("☰  Menu","☰  תפריט"));
+  text("section",route === "settings" ? "Deus" : route === "report" ? $("space").textContent : $("today").textContent);
+  text("page",routes[route]);
+  for (const [key,value] of Object.entries(routes)) {
+    const item = $(key+"Nav");
+    item.querySelector("span").textContent = value;
+    if (key === route) item.setAttribute("aria-current","page");
+    else item.removeAttribute("aria-current");
+  }
+  $("reportNav").hidden = !done;
+  $("chat").hidden = route !== "chat";
+  $("settings").hidden = route !== "settings";
+  $("report").hidden = route !== "report";
+  $("task").hidden = !["home","active"].includes(route);
+  $("hero").hidden = route !== "home";
+  $("activeSummary").hidden = route !== "active";
+  text("activeTitle",$("state").textContent);
+  text("activeAsk",$("ask").textContent);
+  text("manage",t("Review task controls","מעבר לפקדי המשימה"));
+  text("theme",document.documentElement.classList.contains("light") ? t("Dark","כהה") : t("Light","בהיר"));
+  text("appearance",t("Appearance","מראה"));
+  text("description",t("Changes apply only to this tab and reset when you reload.","השינויים חלים רק על לשונית זו ומתאפסים ברענון."));
+  text("permissions",t("Access","גישה"));
+  text("private",t("This exercise uses three sample documents. It has no access to your microphone, local files or hardware sensors.","התרגיל משתמש בשלושה מסמכים לדוגמה. אין גישה למיקרופון, לקבצים מקומיים או למדדי חומרה."));
+  text("languageAction",$("lang").textContent);
+  text("themeAction",$("theme").textContent);
+  text("motionAction",$("motion").textContent);
+  text("scripted",t("Sample conversation · No model connected","שיחה לדוגמה · אין מודל מחובר"));
+  text("question",$("ask").textContent);
+  text("answer",done ? $("continuity").textContent : running ? $("workTitle").textContent+" · "+$("continuity").textContent
+    : t("I’ll check battery life, storage, sample rate and weight. If both recorders qualify, I’ll choose the lighter one.",
+        "אבדוק זמן סוללה, אחסון, קצב דגימה ומשקל. אם שני המכשירים יעמדו בדרישות, אבחר בקל יותר."));
+  text("prepared",t("Field brief · R1 data sheet · R2 data sheet","דרישות שטח · מפרט R1 · מפרט R2"));
+  text("chatSources",$("sources").textContent);
+  text("chatAction",done ? routes.report : running ? routes.active : $("start").textContent);
+  text("chatButton",t("Open Chat","פתיחת שיחה"));
+  const resetParent = route === "report" ? $("reportActions") : $("actions");
+  if ($("reset").parentNode !== resetParent) resetParent.append($("reset"));
+  eyeMotion();
+}
+$("manage").onclick = () => navigate("home");
+$("chatButton").onclick = () => navigate("chat");
+
 
 init();
 render();
-setInterval(tick,100);

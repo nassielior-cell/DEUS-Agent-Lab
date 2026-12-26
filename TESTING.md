@@ -2,6 +2,19 @@
 
 Run commands from a clean checkout root. CPython 3.13.14 on Windows was used. Python optimizations remove assertions from the inherited scenario, so use normal mode. All fixtures are synthetic. The Tk shell has [separate checks](desktop_demo/README.md).
 
+## Browser publication checks
+
+Run these separately from the backend suite.
+
+```sh
+python -B build_demo.py --check
+python -B check_build.py
+```
+
+The first command checks the decision replay, exact file list and byte parity of the published browser files. The second runs two tests, including mismatch and unexpected-file detection in a temporary copy.
+
+Open [the demo](product-demo/index.html), choose Open Chat and start the review. During gaming, switch to Active Work, then return Home. Check that the first step stays complete through recovery. Try pause, resume and cancel. Start again, wait for the report and check that the download names R1 for 12 hours. Change the requirement to 10 hours and repeat to see R2. At 15 hours neither qualifies. Test tab switching, Hebrew, light mode, reduced motion and the keyboard-accessible Menu on a narrow viewport.
+
 ## Standard library
 
 ```sh

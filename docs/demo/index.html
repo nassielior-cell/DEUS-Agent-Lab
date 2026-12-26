@@ -12,29 +12,78 @@
 <script src="home.js" defer></script>
 </head>
 <body>
-<header><nav>
-  <a href="https://nassielior-cell.github.io/DEUS-Agent-Lab/"><strong>DEUS</strong> <span id="project"></span></a>
-  <span id="notice"></span>
-  <button id="lang" lang="he">עברית</button>
-</nav></header>
+<aside>
+  <div class="brand" dir="ltr"><b>D</b><strong>DEUS<small>LOCAL AI</small></strong></div>
+  <button id="menu" aria-controls="rail" aria-expanded="false"></button>
+  <nav id="rail">
+    <strong id="today"></strong>
+    <button id="homeNav"><svg viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg><span></span></button>
+    <button id="chatNav"><svg viewBox="0 0 24 24"><path d="M4 16a9 9 0 1 1 4 4l-5 1zM8 10h8m-8 4h5"/></svg><span></span></button>
+    <button id="activeNav"><svg viewBox="0 0 24 24"><path d="M3 3v17h19M4 14l6-6 5 5 6-6M4 17l6-5 5 5 6-4"/></svg><span></span></button>
+    <strong id="space"></strong>
+    <button id="filesNav" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 2h10v13H2zM3 11h18"/></svg><span></span></button>
+    <button id="reportNav" hidden><svg viewBox="0 0 24 24"><path d="M5 2h9l4 4v16H5ZM8 10h7m-7 4h7m-7 4h5"/></svg><span></span></button>
+    <strong>Deus</strong>
+    <button id="settingsNav"><svg viewBox="0 0 24 24"><path d="M2 5h4m5 0h11M2 12h11m5 0h4M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="19" r="2.5"/></svg><span></span></button>
+    <a href="https://nassielior-cell.github.io/DEUS-Agent-Lab/"><span id="project"></span> ↗</a>
+  </nav>
+</aside>
 <main>
+  <header>
+    <div>
+      <span id="section"></span>
+      <h1 id="page" tabindex="-1"></h1>
+      <p id="notice"></p>
+    </div>
+    <div class="actions">
+      <button id="lang" lang="he">עברית</button>
+      <button id="theme"></button>
+    </div>
+  </header>
+  <section id="chat" hidden>
+    <div class="heading"><h2>Deus Chat</h2><span id="scripted"></span></div>
+    <p id="question"></p>
+    <p id="answer" role="status"></p>
+    <div id="composer">
+      <p id="prepared"></p>
+      <div class="actions">
+        <button id="chatSources"></button><button class="primary" id="chatAction"></button>
+      </div>
+    </div>
+  </section>
+  <section id="settings" hidden>
+    <h2 id="appearance"></h2>
+    <p id="description"></p>
+    <div class="actions">
+      <button id="languageAction"></button><button id="themeAction"></button><button id="motionAction"></button>
+    </div>
+    <h3 id="permissions"></h3>
+    <p id="private"></p>
+  </section>
 <noscript>This interactive sample requires JavaScript. נדרש JavaScript כדי להפעיל את ההדגמה.</noscript>
-<section class="hero">
+<div id="task">
+<section id="activeSummary" hidden>
+  <h2 id="activeTitle"></h2>
+  <p id="activeAsk"></p>
+  <button id="manage"></button>
+</section>
+<section class="hero" id="hero">
   <div>
     <div id="state" class="tag"></div>
-    <h1 id="title"></h1>
+    <h2 id="title"></h2>
     <p id="ask"></p>
-    <div class="actions">
+    <div class="actions" id="actions">
       <button class="primary" id="start"></button>
       <button id="pause" hidden></button>
       <button id="cancel" hidden></button>
       <button id="view" class="primary" hidden></button>
+      <button id="chatButton"></button>
       <button id="sources" aria-haspopup="dialog"></button>
       <button id="reset" hidden></button>
     </div>
   </div>
   <figure>
-    <canvas id="eye" width="224" height="224" aria-hidden="true"></canvas>
+    <canvas id="eye" width="192" height="192" aria-hidden="true"></canvas>
     <button id="motion"></button>
   </figure>
 </section>
@@ -61,13 +110,14 @@
   </div>
   <p id="sourceLine"></p>
 </section>
+</div>
 <section id="report" tabindex="-1" hidden>
   <div class="heading"><h2 id="reportTitle"></h2><button id="download" class="primary"></button></div>
   <h3 id="result"></h3>
   <p id="findings"></p>
   <div id="grid"></div>
   <p id="references"></p>
-  <button id="reopen" aria-haspopup="dialog"></button>
+  <div id="reportActions" class="actions"><button id="reopen" aria-haspopup="dialog"></button></div>
 </section>
 <details id="notes">
   <summary></summary>
@@ -75,12 +125,12 @@
   <p id="technical" dir="ltr" lang="en"></p>
   <p id="limits"></p>
   <p id="history"></p>
-  <a id="issues" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/blob/v1.1.0/KNOWN_ISSUES.md"></a>
+  <a id="issues" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/blob/v1.2.0/KNOWN_ISSUES.md"></a>
 </details>
 </main>
 <footer>
-  <a id="code" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.1.0"></a>
-  <a id="media" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/blob/v1.1.0/THIRD_PARTY_NOTICES.md"></a>
+  <a id="code" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.2.0"></a>
+  <a id="media" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/blob/v1.2.0/THIRD_PARTY_NOTICES.md"></a>
 </footer>
 <dialog id="documents" aria-labelledby="inputTitle">
   <div class="heading"><h2 id="inputTitle"></h2><button id="close" autofocus></button></div>

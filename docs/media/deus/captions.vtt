@@ -1,58 +1,62 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.000 line:1
-DEUS, compare two field recorders
-while I keep using my PC.
+00:00:00.000 --> 00:00:05.000 line:85%
+Compare these field recorders
+while I keep using my computer.
 
-00:00:05.000 --> 00:00:10.000 line:1
-The brief asks for 12 hours of power.
-Here are the two sample data sheets.
+00:00:05.000 --> 00:00:10.000 line:85%
+The brief requires twelve hours of power.
+Check the two sample data sheets.
 
-00:00:10.000 --> 00:00:15.000 line:1
-Check storage, sample rate and mass,
-then prepare a report in the background.
+00:00:10.000 --> 00:00:15.000 line:85%
+Compare storage, sample rate and mass.
+Choose the lightest recorder that passes.
 
-00:00:15.000 --> 00:00:20.000 line:1
-The eye shows work in progress.
-These frames come from the desktop pilot.
+00:00:15.000 --> 00:00:19.000 line:85%
+Start a background review.
+Three documents feed four steps.
 
-00:00:20.000 --> 00:00:24.000 line:1
-The browser reads the sample values.
-The load on this PC is simulated.
+00:00:19.000 --> 00:00:23.000 line:85%
+The eye shows the current task state.
+Its motion comes from the Windows pilot.
 
-00:00:24.000 --> 00:00:29.000 line:1
-Gaming cuts the worker limit
-from five to two. The review must wait.
+00:00:23.000 --> 00:00:27.000 line:85%
+A simulated game needs the GPU.
+The worker limit falls from five to two.
 
-00:00:29.000 --> 00:00:34.000 line:1
-The completed step stays saved.
-A single quiet reading is not enough.
+00:00:27.000 --> 00:00:30.000 line:85%
+The next step waits in the queue.
+The completed work stays in place.
 
-00:00:34.000 --> 00:00:38.000 line:1
-The second steady sample clears the hold.
-Work resumes at the comparison step.
+00:00:30.000 --> 00:00:34.000 line:85%
+Load falls. One quiet reading
+is too early to resume.
 
-00:00:38.000 --> 00:00:43.000 line:1
+00:00:34.000 --> 00:00:38.000 line:85%
+The second reading clears the hold.
+The review continues from its checkpoint.
+
+00:00:38.000 --> 00:00:43.000 line:85%
 Memory is tight. A smaller workload
 keeps the review moving.
 
-00:00:43.000 --> 00:00:48.000 line:1
-These decisions replay Python results.
-The comparison runs in this tab.
+00:00:43.000 --> 00:00:48.000 line:85%
+The browser replays Python decisions
+and checks the measurements locally.
 
-00:00:48.000 --> 00:00:53.000 line:1
+00:00:48.000 --> 00:00:52.000 line:85%
 The report is ready.
 Which recorder meets the brief?
 
-00:00:53.000 --> 00:00:59.000 line:1
-R2 is lighter but runs for ten hours.
-That leaves a two-hour gap.
+00:00:52.000 --> 00:00:57.000 line:85%
+R2 is lighter but lasts only ten hours.
+It falls two hours short.
 
-00:00:59.000 --> 00:01:05.000 line:1
+00:00:57.000 --> 00:01:02.000 line:85%
 R1 meets all four limits.
-Check each value against its source.
+Each column points to its source.
 
-00:01:05.000 --> 00:01:11.000 line:1
-Download the report with its sources
+00:01:02.000 --> 00:01:07.000 line:85%
+Save the report with the comparison
 and the reason for choosing R1.
 

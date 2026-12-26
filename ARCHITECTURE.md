@@ -13,7 +13,13 @@
 
 The [generated replay](product-demo/policy.js) connects these runs to the [browser](product-demo/home.js). A demonstration timer selects samples. Manual choices replace the current sample. Recovery always replays the two post-game readings. A held step retains its position in the tab. The browser compares four structured fields with explicit minimum or maximum rules, then picks the lightest qualifying recorder. Timings, simulated background work and the connection between the samples and documents are lab additions. There is no live sensor, language model, file parser, worker or durable storage.
 
-The November 2026 DEUS Personal development build used a WinUI Home view with an embedded Eye. The browser follows its layout and colors. The three image sheets are isolated captures from the original C++ animation and HLSL shaders using software Direct3D with no sound input. The browser selects idle, working or paused footage according to demo status. The original desktop overlay, speech response, controls and runtime remain private. [Earlier interfaces](desktop_demo/README.md) are kept separately.
+## What you see in the browser
+
+The November 26, 2026 DEUS Personal pilot used a WinUI shell. The [browser adaptation](product-demo/index.html) follows Home, the left navigation, language and appearance controls. The sample Conversation uses scripted messages. Active Work and the recorder report use the same in-memory comparison as Home. Switching views preserves the task. Opening Files, hiding the tab or pausing the task suspends its clock. The native chat runtime, speech response, overlay and device controls stay outside this lab.
+
+[home.js](product-demo/home.js) separates the task clock from the canvas. Three WebP sheets hold 288 different captured frames each, sampled at 60 Hz from the pilot’s original C++ Eye animation and HLSL shaders in isolated software Direct3D with silent audio inputs. This is recorded output. Each sheet is played forward and backward to avoid a jump at the loop boundary. An elapsed-time animation callback selects the frame, crossfading aligned captures for 200 ms on a state change. Idle, working and paused are linked to the example task. Reduced motion starts with a still Eye. The display rate depends on the device.
+
+[build_demo.py](build_demo.py) compares the checked-in decisions with a fresh Python replay, then publishes exactly seven files from `product-demo/` to `docs/demo/`. The browser reads the same scripts offline. [Earlier interfaces](desktop_demo/README.md) and [component experiments](docs/archive.html) are separate.
 
 ## Replay a queue
 

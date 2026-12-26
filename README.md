@@ -1,6 +1,6 @@
 # DEUS Agent Lab
 
-[Try DEUS in your browser](https://nassielior-cell.github.io/DEUS-Agent-Lab/demo/) · [Project and video](https://nassielior-cell.github.io/DEUS-Agent-Lab/) · [Source and release files](https://github.com/nassielior-cell/DEUS-Agent-Lab/releases/tag/v1.1.0)
+[Try DEUS in your browser](https://nassielior-cell.github.io/DEUS-Agent-Lab/demo/) · [Project and video](https://nassielior-cell.github.io/DEUS-Agent-Lab/) · [Source and release files](https://github.com/nassielior-cell/DEUS-Agent-Lab/releases/tag/v1.2.0)
 
 I started DEUS to explore how a local AI assistant could keep working while I use my computer. When a game takes over the GPU, can a background task give way and later pick up where it left off?
 
@@ -8,11 +8,15 @@ The desktop assistant is **under reconstruction**. This lab makes its resource d
 
 ![The DEUS document review with a captured native Eye and simulated resource readings](docs/media/deus/work.jpg)
 
+[Engineering archive](https://nassielior-cell.github.io/DEUS-Agent-Lab/archive.html) · Earlier interfaces, component films and research results.
+
 ## Start here
 
 Select **Start review**. Compare two fictional recorders against a field brief. Watch the next step queue while a game is active, then open and download the report. In **3 source documents**, try changing the battery requirement from 12 hours to 10. The lighter recorder now qualifies.
 
 The browser calculates the comparison locally. It replays saved Python policy outputs and switches between recordings of the November 2026 native Eye. The workload and timeline are simulated. No live model, desktop access or account is required.
+
+The browser interface adapts the Personal Windows pilot. Open the sample chat or start on Home. Movement comes from three sets of 288 native frames captured at 60 Hz. The browser selects frames by elapsed time and blends task states. The native renderer stays outside this package. Run `python -B build_demo.py --check` from the repository root to compare the policy output and every browser file with the Pages copy.
 
 ## How to run
 
@@ -46,6 +50,6 @@ Admission can say **QUEUE** while feedback still says **RUN**. The demo follows 
 
 Start with a [small synthetic reproduction](CONTRIBUTING.md) and explain the expected decision. See [security reporting](SECURITY.md) for sensitive findings.
 
-[Corresponding source for v1.1.0](https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.1.0) · [Mozilla Public License 2.0](LICENSE) · [Attribution and exclusions](THIRD_PARTY_NOTICES.md) · [Site terms](docs/legal.html)
+[Corresponding source for v1.2.0](https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.2.0) · [Mozilla Public License 2.0](LICENSE) · [Attribution and exclusions](THIRD_PARTY_NOTICES.md) · [Site terms](docs/legal.html)
 
 The code license excludes presentation content, Eye captures, branding, video and the private DEUS application.

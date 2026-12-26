@@ -8,7 +8,7 @@ This Source Code Form is subject to the terms of the Mozilla Public License, v. 
 
 The [full license](LICENSE) applies to the original lab source to the extent of the contributor's rights. This covers the Python modules and tests, their policy configurations and fixture code, and the HTML, CSS and JavaScript in `desktop_demo/web/`, `product-demo/` and identical copies under `docs/demo/`. AI assistance does not establish exclusive ownership.
 
-Get the [corresponding source for v1.1.0](https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.1.0), including the [browser sources](https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.1.0/product-demo). The browser runs these files directly. No compilation step is needed. The downloadable demo includes the editable files and license.
+Get the [corresponding source for v1.2.0](https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.2.0), including the [browser sources](https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.2.0/product-demo). The browser runs these files directly. No compilation step is needed. The downloadable demo includes the editable files and license.
 
 You may use and modify the covered code. If you distribute covered source or modifications, keep the covered files under MPL 2.0 and preserve notices. When distributing executable forms, make the corresponding covered source available under the MPL and tell recipients how to obtain it. See the [official license](https://www.mozilla.org/en-US/MPL/2.0/) and [FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
 
@@ -16,7 +16,7 @@ You may use and modify the covered code. If you distribute covered source or mod
 
 © 2026 Elior Nassi. Rights in original prose, branding, images, screenshots, video and presentation materials are reserved to the extent held. The site under `docs/` includes demonstration materials with [separate terms](docs/legal.html). Those terms do not restrict the MPL rights in any copies of covered source. The full DEUS application is outside this grant. Third-party names remain with their owners and imply no affiliation.
 
-The three WebP sheets in `product-demo/` and their website copies are presentation media. They show captures of the project owner's supplied Aqua design rendered with the DEUS Personal Eye component. Rights are reserved to the extent held. No source texture, native renderer, Microsoft component, recording of a user session or media encoder is included. The lab's AI-assisted browser adapter, Python replay, generated policy data and tests are covered code. The [architecture notes](ARCHITECTURE.md) distinguish the captures and adapter.
+The three 60 Hz capture sheets in `product-demo/` and their website copies are presentation media. They show captures of the project owner's supplied Aqua design rendered with the DEUS Personal Eye component in an isolated software renderer. Each WebP sheet contains a sequence of rendered samples. Rights are reserved to the extent held. No source texture, native renderer, Microsoft component, recording of a user session or media encoder is included. The lab's AI-assisted browser adapter, Python replay, generated policy data and tests are covered code. The [architecture notes](ARCHITECTURE.md) distinguish the captures and adapter.
 
 ## External runtime and test tools
 
