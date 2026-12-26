@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "1.0",
+  "profiles": {
+    "NORMAL_FULL": {"default_level": "FULL", "capabilities": {"speech_recognition": "FULL", "tts": "FULL", "local_llm": "FULL", "vision": "FULL", "ocr": "FULL", "browser": "FULL", "context": "FULL", "summarization": "FULL", "logging": "FULL", "ui_refresh": "FULL"}},
+    "NORMAL_BALANCED": {"default_level": "BALANCED", "capabilities": {"speech_recognition": "BALANCED", "tts": "BALANCED", "local_llm": "BALANCED", "vision": "BALANCED", "ocr": "BALANCED", "browser": "BALANCED", "context": "BALANCED", "summarization": "BALANCED", "logging": "BALANCED", "ui_refresh": "BALANCED"}},
+    "BUSY_REDUCED": {"default_level": "REDUCED", "capabilities": {"speech_recognition": "BALANCED", "tts": "REDUCED", "local_llm": "REDUCED", "vision": "REDUCED", "ocr": "REDUCED", "browser": "REDUCED", "context": "REDUCED", "summarization": "REDUCED", "logging": "REDUCED", "ui_refresh": "REDUCED"}},
+    "GAMING_MINIMAL": {"default_level": "MINIMAL", "capabilities": {"speech_recognition": "REDUCED", "tts": "MINIMAL", "local_llm": "MINIMAL", "vision": "MINIMAL", "ocr": "MINIMAL", "browser": "MINIMAL", "context": "MINIMAL", "summarization": "MINIMAL", "logging": "MINIMAL", "ui_refresh": "MINIMAL"}},
+    "MEMORY_PRESSURE": {"default_level": "REDUCED", "capabilities": {"speech_recognition": "BALANCED", "tts": "REDUCED", "local_llm": "REDUCED", "vision": "REDUCED", "ocr": "REDUCED", "browser": "REDUCED", "context": "REDUCED", "summarization": "REDUCED", "logging": "REDUCED", "ui_refresh": "REDUCED"}},
+    "GPU_PRESSURE": {"default_level": "REDUCED", "capabilities": {"speech_recognition": "BALANCED", "tts": "BALANCED", "local_llm": "REDUCED", "vision": "MINIMAL", "ocr": "REDUCED", "browser": "BALANCED", "context": "BALANCED", "summarization": "BALANCED", "logging": "BALANCED", "ui_refresh": "BALANCED"}},
+    "BATTERY_SAVER": {"default_level": "REDUCED", "capabilities": {"speech_recognition": "BALANCED", "tts": "REDUCED", "local_llm": "REDUCED", "vision": "MINIMAL", "ocr": "REDUCED", "browser": "REDUCED", "context": "REDUCED", "summarization": "REDUCED", "logging": "REDUCED", "ui_refresh": "MINIMAL"}},
+    "CRITICAL_MINIMAL": {"default_level": "MINIMAL", "capabilities": {"speech_recognition": "MINIMAL", "tts": "MINIMAL", "local_llm": "DISABLED", "vision": "DISABLED", "ocr": "DISABLED", "browser": "DISABLED", "context": "MINIMAL", "summarization": "DISABLED", "logging": "MINIMAL", "ui_refresh": "MINIMAL"}},
+    "RECOVERY_BALANCED": {"default_level": "BALANCED", "capabilities": {"speech_recognition": "BALANCED", "tts": "BALANCED", "local_llm": "BALANCED", "vision": "BALANCED", "ocr": "BALANCED", "browser": "BALANCED", "context": "BALANCED", "summarization": "BALANCED", "logging": "BALANCED", "ui_refresh": "BALANCED"}}
+  },
+  "stabilization": {"downgrade_hold_seconds": 0, "upgrade_hold_seconds": 30, "recovery_step_limit": 1, "stable_recovery_observations": 1, "hysteresis_margin": 0.05}
+}

@@ -1,0 +1,923 @@
+{
+  "source": "DEUS historical project snapshot",
+  "newline": "LF",
+  "files": [
+    {
+      "path": "agents/scheduler_agent.py",
+      "source": "agents/scheduler_agent.py",
+      "original_sha256": "9e27b16cba4b12a7b15530726ff8dc7d1132a3a9e42abc4fdef94565c5ad28e6",
+      "lab_sha256": "be950293bdbdf50908b8eda51b76fbcf31b707d47e53e13886f5c197e091237f",
+      "changes": [
+        "Replace host settings with empty lab settings.",
+        "Use a standard library logger without a file handler.",
+        "Bind only the lab resource control double for scheduling previews.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "config/default_workload_profiles.json",
+      "source": "config/default_workload_profiles.json",
+      "original_sha256": "1eb1d403fc24e46cd6d0eddd2e0aef42478425bb8989dabdc8a14a469fe425b6",
+      "lab_sha256": "1eb1d403fc24e46cd6d0eddd2e0aef42478425bb8989dabdc8a14a469fe425b6",
+      "changes": []
+    },
+    {
+      "path": "config/quality_profiles.json",
+      "source": "config/quality_profiles.json",
+      "original_sha256": "b5be2bca56315380758a8fef88922499c1bb7be5d90bd44c3fb147e6d8a3614f",
+      "lab_sha256": "b5be2bca56315380758a8fef88922499c1bb7be5d90bd44c3fb147e6d8a3614f",
+      "changes": []
+    },
+    {
+      "path": "config/resource_budget_defaults.json",
+      "source": "config/resource_budget_defaults.json",
+      "original_sha256": "de07fd3c413b1121b7297cbda734ab4811fc30a7105a7d87c83c27ecff517e75",
+      "lab_sha256": "de07fd3c413b1121b7297cbda734ab4811fc30a7105a7d87c83c27ecff517e75",
+      "changes": []
+    },
+    {
+      "path": "config/runtime_state_thresholds.json",
+      "source": "config/runtime_state_thresholds.json",
+      "original_sha256": "468466d9914792272da230b2ea2a6493390fbd7c8a7b2e7caf4763f88aa1cd3c",
+      "lab_sha256": "468466d9914792272da230b2ea2a6493390fbd7c8a7b2e7caf4763f88aa1cd3c",
+      "changes": []
+    },
+    {
+      "path": "core/adaptive_quality_controller.py",
+      "source": "core/adaptive_quality_controller.py",
+      "original_sha256": "b7a55893393965033599df3ab9fc4da181d4bad84853bf3cc5c8c2a8f41d3275",
+      "lab_sha256": "c88e47c3404a0d34d8f46ff61e97e5ef3e33e971d3428c77559af3a1aebc5521",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/admission_controller.py",
+      "source": "core/admission_controller.py",
+      "original_sha256": "92addcc26c26fe5cf581fc35cc34a8d5183fbd5d7dcc3b6bd746b0efb356b64d",
+      "lab_sha256": "c76272131068687e9063f44c51d85461e6fca7296e13b1727942aceffddf5b7e",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/agent_registry.py",
+      "source": "core/agent_registry.py",
+      "original_sha256": "0413c0430cab55aecb9309630cb0ea0af12d3c588857af4b6ff055bc34ad759a",
+      "lab_sha256": "99156d854d46edfe9af50a6a24d9299236e8d25f18cb73f00049d37a4696912e",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/agent_registry_contract.py",
+      "source": "core/agent_registry_contract.py",
+      "original_sha256": "0355a5a088cd06ae848aca394a221f965af52f058ab5e7f4bb39d609766a8518",
+      "lab_sha256": "b9b7097b2391fec7caf41f6b34b43ac908fb3e3faebdf0dabe1fffb47f0619e2",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/cancellation_reporting.py",
+      "source": "core/cancellation_reporting.py",
+      "original_sha256": "6803ca52789cdc2b188fc9b5fd88e868faa5a3fe9e48d4221019327fa4caaecd",
+      "lab_sha256": "781870b0d40f10349b45b59dfa27afeb4e7b4e046733a19cee5e315899f2c92f",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/cancellation_runtime_lifecycle.py",
+      "source": "core/cancellation_runtime_lifecycle.py",
+      "original_sha256": "aa65701ef0440e1d81282e20b2cf4e8caf0470c0cdcffc0a80412d31dbc02215",
+      "lab_sha256": "0eb280ee1de47deb1474653d64ad9bdc000c81715a78d826337a1f4a93274b40",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/capability_score_engine.py",
+      "source": "core/capability_score_engine.py",
+      "original_sha256": "d1b00e77baf556d963e293e498da108fa8a94b41aa1097e34e8461146d93bd4f",
+      "lab_sha256": "4662e74b0c83046b9860cead2356d6e3c552c16f4c751e6ca0531d8c200ec205",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/context_lineage_authority.py",
+      "source": "core/context_lineage_authority.py",
+      "original_sha256": "21d6f340fda4b2e6eae8ac306bed1d12a1898fee2d18a1ee8ad30007876951de",
+      "lab_sha256": "2d3c193057e9ba1f70baa6eb71109f25dc185f0c9f14b92af068820ce1014d0e",
+      "changes": [
+        "Lines 137–141 remove both live storage adapters. Always require test-boundary markers.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/continuous_conversation.py",
+      "source": "core/continuous_conversation.py",
+      "original_sha256": "b0906fbc5c865ef4482cda5e8c86f9584931f9f787202214eb0f95c7ba210026",
+      "lab_sha256": "351052c0f34d27329687619500a3127b5c0268cd114cbb1694b7e7cdb9e8ae40",
+      "changes": [
+        "Use a standard library logger without a file handler.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/dynamic_priority_manager.py",
+      "source": "core/dynamic_priority_manager.py",
+      "original_sha256": "37b82fa4dce513f8d86af1cf4e5a5f57af4c66aaec32ec1dd0fae640804ca5b8",
+      "lab_sha256": "c73ee6740c45e3502826d8559f865546b06963851ad66062d6527226a6aa9dd8",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/execution_strategy_engine.py",
+      "source": "core/execution_strategy_engine.py",
+      "original_sha256": "15584c3bf8080f71a5bf70f609f7096f59deb51e2bf7eb06df7fee66d1f405b3",
+      "lab_sha256": "6c488be24e8968b1de10e19f9a5acd4699a1a9b1da8d9427be720cff0e2edf93",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/gaming_runtime_policy.py",
+      "source": "core/gaming_runtime_policy.py",
+      "original_sha256": "f018fb3ab51d5dca10d15dcd8cfd89169644f3ad006386ff9aec3943e247873a",
+      "lab_sha256": "a8158ef2626106b048d31c9dfd9a1c711f8aa93c57e47a89f85093c37266958f",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/immediate_stop_intent.py",
+      "source": "core/immediate_stop_intent.py",
+      "original_sha256": "e71470d2db34e2a847ba346f8020d8c0c179960611cc77f264a9c9506b921e6e",
+      "lab_sha256": "1f6a28d6c4d5d3d2e578534c68a9acf24acd36451e621270ddeb247cba0d3bf5",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/interruption_cancellation_coordinator.py",
+      "source": "core/interruption_cancellation_coordinator.py",
+      "original_sha256": "b78fb1ce1a7693b2dfb9f07751ac1bb9bd013866fb58da7fe0110fc35a8164cf",
+      "lab_sha256": "ce35c9cf04a91e9eb5201dcc0cca03dba4fa97bd44585c918b17d42e6d0b5ac8",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/manager_runtime_feedback.py",
+      "source": "core/manager_runtime_feedback.py",
+      "original_sha256": "bc710f5000985f1d875d133b4223962fc6ff9c8e296e2accaa109446dbf74c59",
+      "lab_sha256": "fe3204164faaf76fa2c3cb95583843ed0158fbbc07b90dbc2d3ffc49e9e1c22b",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/memory_pressure_policy.py",
+      "source": "core/memory_pressure_policy.py",
+      "original_sha256": "2164a7219c69bacac162181537f3ca68d93ba4aa2a96319c5003a644588c2115",
+      "lab_sha256": "fd2782a62e450804791dc0d74ff722d623e0f45f5f68a76ee5f107f67b515b0b",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/modality_selector.py",
+      "source": "core/modality_selector.py",
+      "original_sha256": "61354944b7e67f9a427d5fe085b056457eb042357a26d72c9aafe05cab4a2805",
+      "lab_sha256": "ab80e3920ac96056eb6a6d3b2732a33539d1932fb1068ffcc92e396d428ab6e2",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/model_component_registry.py",
+      "source": "core/model_component_registry.py",
+      "original_sha256": "fe500806b9994a0377a4d762cb692e83eaa515c0a56df813724db75005b7ca9e",
+      "lab_sha256": "744b665a0e4fe8e458db09f7f08edeec2e8d92b2aebf3bdd4d0fe27e2a041ac3",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/model_lifecycle_manager.py",
+      "source": "core/model_lifecycle_manager.py",
+      "original_sha256": "2dce3cce4a8f912289bccdd3e8131bbcca174ddaca77ee2e16b097cc98d42dc9",
+      "lab_sha256": "bdf751aae4d5d41c3907e29dfa1b351b1852726a103a752e49bd7a8c0447757a",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/model_registry.py",
+      "source": "core/model_registry.py",
+      "original_sha256": "e15ee5a31ebef637f03be83ac321e887519d979271330be87c9d2dcc92483cc4",
+      "lab_sha256": "615a9290c26fb08d947779b3ecef5231a515dbb83f5e7acf04da94705bdba6c9",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/model_resource_catalog.py",
+      "source": "core/model_resource_catalog.py",
+      "original_sha256": "c5fa345a0cf2ee60dd5187acfdddd79863cb3be1547d630ca4c47c9475dbfc82",
+      "lab_sha256": "d0c16bbb863f0332534b5f271b0daf66c16c738ef3f471d73a1ab5530e9837ac",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/model_resource_selection.py",
+      "source": "core/model_resource_selection.py",
+      "original_sha256": "17bc48511a0a2e0b34e061cc1daebc2d6f738c081e8388f1c3594a9714913cd6",
+      "lab_sha256": "6d68eb850ab75593849e5ad0f75de00ab12fd2b1f5a11f0a7d47601bad2441f4",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/resource_budgeter.py",
+      "source": "core/resource_budgeter.py",
+      "original_sha256": "25da4ac576fa46ecf80a509db41d52f43c09a34761ccdc9d9c632d6c131de88f",
+      "lab_sha256": "e08947cb82acf31bab6bdf9b11851c44637216bd323041c275174a23e94854c0",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/runtime_action_metadata.py",
+      "source": "core/runtime_action_metadata.py",
+      "original_sha256": "c03a1c884ef1c12578d5b47e1362610fc20c6b898bc59d76f196fe69b84455c3",
+      "lab_sha256": "98d0270b909832cc39c0d6be38184705759f1bd36b4e1ae7048fbc1bf6c81fcc",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/runtime_control_protocol.py",
+      "source": "core/runtime_control_protocol.py",
+      "original_sha256": "52681c124bdd747d68df6a6151e403b91125e2824d44d6dc74a95f41374ae0a8",
+      "lab_sha256": "45606cb11acf3ab0eccb03efcb79ebe2c3d9400b081288cefea732fb4a5e2dbf",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/runtime_event_bus.py",
+      "source": "core/runtime_event_bus.py",
+      "original_sha256": "5673bb6a69cd1db1897991da2187de7cd3838b7a3e40db7650c9e1d5247c36bf",
+      "lab_sha256": "4e1e703b42c06113e918b134bbfc8fc28a0fe71e61bdd1f57bab8ea2db11c554",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/runtime_orchestrator.py",
+      "source": "core/runtime_orchestrator.py",
+      "original_sha256": "ad1bfd40beb90202da7fde79120e00ba72f58e2ddb3eca3c2b3baae35fa3af68",
+      "lab_sha256": "4d092ed184d6a4762503d267ca6272114af96a2da0da7ab9c778c50640a3f34f",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/runtime_state_analyzer.py",
+      "source": "core/runtime_state_analyzer.py",
+      "original_sha256": "253352011da2904b26519b4dae2ec83a4c1622caa712c38f1d32d1747945c94d",
+      "lab_sha256": "65b417f9b11d93587afceb4b2b5028b003f831cf2ed5191ca80a9c333383f233",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/task_preemption_controller.py",
+      "source": "core/task_preemption_controller.py",
+      "original_sha256": "08fe1da4a8b6af27b191941b2321c592d06f9bcc530f28a0d0bf5fac1e106250",
+      "lab_sha256": "be9c4406443338292ffe480a9a84fb6b88f6644b14f38291cccc0fc35e07b711",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/telemetry_display_history.py",
+      "source": "core/telemetry_display_history.py",
+      "original_sha256": "9d72a84311b677bc499770a5cc77a560ca3af147e0e2b7c315e970e3203303e0",
+      "lab_sha256": "17af68a6ca2e83d4fb9ec9bf00d0f7468b431791eabf5a2669e9c2c5cd3f6cde",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/thermal_resource_policy.py",
+      "source": "core/thermal_resource_policy.py",
+      "original_sha256": "a0caeb56d40b4d88f6f6aa166bc4452833fd72f4260576b55d007d9b608fdb73",
+      "lab_sha256": "163e39e482d9c200eb2b3bca970b608b470294467a9c46348d5b2197d8ab6aae",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "core/workload_profiler.py",
+      "source": "core/workload_profiler.py",
+      "original_sha256": "f2f386fbed7382d0ea22c4d73fde656f9a68a58cf2c39c67987c54ae2192ccee",
+      "lab_sha256": "fa8ae4d711c8d61cf991ef4cb58e06ad5e211b0d669ace67418e162db08bc9ea",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "ports/context_source_truth_port.py",
+      "source": "ports/context_source_truth_port.py",
+      "original_sha256": "7bcbc971e3e4619d89354f9fab05176874bceda872eab97a65f167649079a857",
+      "lab_sha256": "752e52c193f348f4cdcba15271cfea80ca91183aeb159734e6889cb7df83edfb",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "ports/context_storage_port.py",
+      "source": "ports/context_storage_port.py",
+      "original_sha256": "035f33cedd354ffcf3339083eb51b288abac43e1cbd58baf23335ed2b973babb",
+      "lab_sha256": "046a65fe4609498a04131876634025da793ae8e3f88396e646a747f5e90de362",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/admission_decision_schema.py",
+      "source": "schemas/admission_decision_schema.py",
+      "original_sha256": "af242da8c91020bec91e0884862dfce56c7b6ed3361229cf170e6ec866aed174",
+      "lab_sha256": "83480908999bd08d7f9500fecdb264e3f3e4b4786d9f7bf2834e49390cd124cc",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/cancellation_contract.py",
+      "source": "schemas/cancellation_contract.py",
+      "original_sha256": "ecb388dcf19fae8e73b0e3ad4ff33a5900085ee24e593adb9214e44fc933cf7a",
+      "lab_sha256": "8117f94d707fd324f2fa3e1d1a1c3d3796e3783e1deef6f7bd8409ce7aafbeef",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/capability_score_schema.py",
+      "source": "schemas/capability_score_schema.py",
+      "original_sha256": "ab9784f5af990430222055875422c3334625d05c7d3af778367e40d28926e7d9",
+      "lab_sha256": "9c41cd316161fa75609fcb24f20e826322b517d24fe7d6fd5dc2994af535c909",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/checkpoint_schema.py",
+      "source": "schemas/checkpoint_schema.py",
+      "original_sha256": "a1b2a59cb52d498564733770e54b8cffe0ee032d5015035f76ce386106024f76",
+      "lab_sha256": "46c0e96c3a739b818f9764b241b620f01e86899254e46e54d533637da9f276fc",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/context_lineage_schema.py",
+      "source": "schemas/context_lineage_schema.py",
+      "original_sha256": "3faadd9b9d72a9aded809ac34127ecf5284320b39a90fe60b066d3411658b620",
+      "lab_sha256": "865f7bea5f90f0bffdd630dbaba7ad09835f992305dd33620fa183636bf2a788",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/execution_strategy_schema.py",
+      "source": "schemas/execution_strategy_schema.py",
+      "original_sha256": "2b8d703ba305624ec7121bc4c2723214aab51c96f1a64d2e9a60640ea1c3b918",
+      "lab_sha256": "c991ee806ebfd97c9b3a2beaa07e995894edf1c6adfa64ff2122fdadb6b8f6ef",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/foreground_activity_schema.py",
+      "source": "schemas/foreground_activity_schema.py",
+      "original_sha256": "b31bfa046fa6db3ea717164b002f484860b704406e4bf4b42271878d46a27b60",
+      "lab_sha256": "0c044332f8e57024e3833076649aa1c4bb0c6279fb5c85d5b577ded92153d2e4",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/gaming_policy_schema.py",
+      "source": "schemas/gaming_policy_schema.py",
+      "original_sha256": "1d4ac687a3b75739aaed7fdaaeedce234e7639bed691d9d268894a16116c0cfe",
+      "lab_sha256": "3383b2b3ec9fbcccb692e7217852f617509f88334c8acf5aac87bd97849e11a9",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/hardware_profile_schema.py",
+      "source": "schemas/hardware_profile_schema.py",
+      "original_sha256": "44aed0b3521d974d372bddc21f7395c18a2cba4aa5538cc25567464e78eea019",
+      "lab_sha256": "31c55b5c85cbe475084684c09e61f52a22d20f83d28a588852b011427cb198b5",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/interactive_teaching_event_schema.py",
+      "source": "schemas/interactive_teaching_event_schema.py",
+      "original_sha256": "d787543e7269d8c54b9c040f69d79de1a65357002f6828aa205b6010f8536043",
+      "lab_sha256": "bb7ee178f92a150441c6436a072897138e47babe7149ede16d01536213b9d170",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/living_presence_schema.py",
+      "source": "schemas/living_presence_schema.py",
+      "original_sha256": "8f8872b20257497b177ba5d6d4e96437ef94c7287da7e9bcd5f04e108f5f8386",
+      "lab_sha256": "bddd941332597c95b424cf112cc54b00fee1bfe5b2ebd7510d4bc4110f30fba8",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/memory_pressure_schema.py",
+      "source": "schemas/memory_pressure_schema.py",
+      "original_sha256": "f01677ec75c3bc0016a63da120d2e762427344f6bdc1a346e79ece63662f22ea",
+      "lab_sha256": "6da39e62f77aa2b7475e617fb89e7d7cfa626fe9746e00ee6c7da390082501b9",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/modality_schema.py",
+      "source": "schemas/modality_schema.py",
+      "original_sha256": "119400230e47b83704b3b51e0afb7ffe93be31dee98bc7f3d6a2fe57f83998e4",
+      "lab_sha256": "8b932c678ff08b4145506be8239cb8ec356b37bac4789bada52243fa744430b9",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/model_resource_schema.py",
+      "source": "schemas/model_resource_schema.py",
+      "original_sha256": "062b95d73baca5c6585bb3750fbd142297114061f96dddb1ff908adce9c19552",
+      "lab_sha256": "eb87abf88ba361c10406f7c908c8d4b34fdfe6b08eb9e391189fd48655d59413",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/model_state_schema.py",
+      "source": "schemas/model_state_schema.py",
+      "original_sha256": "26bb9efd10b54d48df30c7200c17cb277bef5c3ab73c20321ea51bf9ad5b3e12",
+      "lab_sha256": "c5c313bfc55d6bb5002b80e6a96618eaa65948413ac63f479a852bf81e1411ce",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/presence_voice_reactivity_schema.py",
+      "source": "schemas/presence_voice_reactivity_schema.py",
+      "original_sha256": "7bff886073b6dc083cb6381c370090597d3d535552be13a217f755a5cfde5061",
+      "lab_sha256": "17a80abada4ceab4b9ba17e55d9e5106c6fdeb94a5feb730f4457cd26545927f",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/priority_schema.py",
+      "source": "schemas/priority_schema.py",
+      "original_sha256": "6ff42ac23210e1ea2f01cd97ea9bebe522c381fe476fc4b8531c1e49f57f76de",
+      "lab_sha256": "34b91e8439ec993965aebd260d629b15349214b1988ab89f5884b797fcd9e3b7",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/product_authority_schema.py",
+      "source": "schemas/product_authority_schema.py",
+      "original_sha256": "363133fb280da1b4ad814e12a09df0942a395e307460ce2e895021d96391f2f8",
+      "lab_sha256": "1c1a20af73f956094aa6393a689fd2c140e8a53bf34810c19de1bc50e38ea63b",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/product_experience_schema.py",
+      "source": "schemas/product_experience_schema.py",
+      "original_sha256": "dfd6f6f57f597e7f4012c87da42f5f95a345a91a3a44d70743c2c9ed4a0b2ce8",
+      "lab_sha256": "3ce2d4ec87e86ab6358a4bf70dd3bdc34ac22b1c7cd815aaa1894c2578a8d03b",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/quality_profile_schema.py",
+      "source": "schemas/quality_profile_schema.py",
+      "original_sha256": "8cfdddeac0537afc4397726a0b11c6eeeb462dcdef7f45650795d7fd91b27756",
+      "lab_sha256": "f56f927641cbaa95f1ca6846c6637dfe5d9685e6facdd835934cb3fa00215f57",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/resource_budget_schema.py",
+      "source": "schemas/resource_budget_schema.py",
+      "original_sha256": "e4ff9b700d5d633a7ce6da4363eb5535c00ad70a729bcd30d6517839128db0bf",
+      "lab_sha256": "8e071f5d4dcd6c88e65757dfcc24310b22ff4dc2d0d9ca01836b2700b1dbe076",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/runtime_action_plan_schema.py",
+      "source": "schemas/runtime_action_plan_schema.py",
+      "original_sha256": "f8b0e53711e902f6230cc9b7109d236a525e80dde800da6f4262b45d31739124",
+      "lab_sha256": "cdbb086ccaeb4b8342171cbad9aba4fc8a3d0ea7c3a5a89c38084324f960ff30",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/runtime_event_schema.py",
+      "source": "schemas/runtime_event_schema.py",
+      "original_sha256": "ab9614b32d9214e95dd935c241d643358caeed079dcfb631835ec2e84667f9aa",
+      "lab_sha256": "760e90b945ef491f4d5c733515bfbf863c4e8342d4dc413c9e1ca931484c9d28",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/runtime_feedback_schema.py",
+      "source": "schemas/runtime_feedback_schema.py",
+      "original_sha256": "71d385ab056a0532ff624f88d0e566184e7893f731aa46f87dd1afedce9145f4",
+      "lab_sha256": "132f0e3ead193826db7047c96166c997a264106b7d5f707dbc9ebf4924eff03b",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/runtime_safety_schema.py",
+      "source": "schemas/runtime_safety_schema.py",
+      "original_sha256": "bfe7851fe67e87488dcca2ed5466590f5a526e737f688d76e18b4eea69cc55fd",
+      "lab_sha256": "0b23c77074adfd66f33f5d11c8d9fec11df9c95e9aa9acc6c6e0cc37746ab37b",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/runtime_state_schema.py",
+      "source": "schemas/runtime_state_schema.py",
+      "original_sha256": "7000f53057bcd99cce48f52f38f8b4e2a8c7be24aeca483ad3ddea00827e5d8c",
+      "lab_sha256": "17bd1740fc455c4f68204808f99e6179ba0f1dc6a737d2d5e8f6edfba404d8c5",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/task_runtime_contract.py",
+      "source": "schemas/task_runtime_contract.py",
+      "original_sha256": "56863e03c592cccb31a31522d499da171a9d7eaa0d3f92e9ca56e2c202286d34",
+      "lab_sha256": "19dc57d03200a6eb658a49132553fb1f99d6fa023e06aae2646ef45df33f391e",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/telemetry_schema.py",
+      "source": "schemas/telemetry_schema.py",
+      "original_sha256": "bcc6cba449b2a8d5dee8fea1c031e85c4002fb5cb0176bb58df2b2e01988753f",
+      "lab_sha256": "eb6e343bdc903137114881947b6a861833af627afc3853ec70744eb12bcb6198",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/thermal_resource_schema.py",
+      "source": "schemas/thermal_resource_schema.py",
+      "original_sha256": "b2b2d573cbac5050e8f2e93841a1b8631a2cd0bb5df9feda496587e86ea979b6",
+      "lab_sha256": "7b8a8394994bad52d04e2927f3b29b7f3ad1b8b35ab952dff2489dd69f773d21",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/ui_runtime_state_schema.py",
+      "source": "schemas/ui_runtime_state_schema.py",
+      "original_sha256": "3d10cfff18e7ad4ff9cbd74966d1fdfdd6390fe36eda0b7575450560d6b9accb",
+      "lab_sha256": "fd98de7a8aaa8e6f9dedfe1638ccff847c9aad19bc5fa32462cc966981d9f02f",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "schemas/workload_profile_schema.py",
+      "source": "schemas/workload_profile_schema.py",
+      "original_sha256": "335f754b4194a266ba532d00cc9a035c21585ad5ca3c70fab172254165af619e",
+      "lab_sha256": "9fee31ed438d8ac1615f50d98c37984fda4232f1655fd689b98241befc640e46",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/parallel_product_body_013_fixtures.py",
+      "source": "tests/parallel_product_body_013_fixtures.py",
+      "original_sha256": "14a93e3a0839c906eda0e786ae5b5cb48be5b3bb3497f674feb90de5b4bc8989",
+      "lab_sha256": "d750dc9c14fe2bcb3bf6c72dc62b116e26b8393451a24a2f737cec79d74fe36e",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_adaptive_quality_controller.py",
+      "source": "tests/test_adaptive_quality_controller.py",
+      "original_sha256": "c367cc1d066dcbfeda05ef4b03bab8ad0bfa9b669f1fe7dbba82fb323046d97c",
+      "lab_sha256": "2247933d00199b5e29db23c54d404c068c2db9d3c0ad1184733616c8fa8c5ce7",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_adaptive_workload_e2e.py",
+      "source": "tests/test_adaptive_workload_e2e.py",
+      "original_sha256": "092bc426af2cdf24ce1df036c852e935c412e5c8a680bfd20354dd843b6cdf47",
+      "lab_sha256": "2fd0414072d39160133aed512f0684e47756d0a2d698dad10a434589762e51a0",
+      "changes": [
+        "Replace host settings with empty lab settings.",
+        "Replace application test runtime with inert scheduler fixture.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_gaming_runtime_policy.py",
+      "source": "tests/test_gaming_runtime_policy.py",
+      "original_sha256": "23cd2640af0c2f82f7787abe0bae66674c7acb60c98b83b9cdc77bf726e4b7d1",
+      "lab_sha256": "da8720b3e5d92dc3b2cc422791db0b027c06dbed54ae5c3a96bb9281ac32618b",
+      "changes": [
+        "Omit lines 4-4 (from core.resource_governor import ResourceGovernor)",
+        "Remove governor call and two governor assertions. Disk-backed governor excluded.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_memory_pressure_policy.py",
+      "source": "tests/test_memory_pressure_policy.py",
+      "original_sha256": "35d6794e6001edd6bcd1df4caf449940e3749b826e3bba6bcb7e73242524c9d6",
+      "lab_sha256": "85949d361b68f2e20bedc5196f74e9c9718c6a1014579f206830e04b163d0fa4",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_modality_selector.py",
+      "source": "tests/test_modality_selector.py",
+      "original_sha256": "6500109a08bacef4b95c8c614398df4feadc316362959ce0098ad60f5dc99a65",
+      "lab_sha256": "04723a5d0dfe58bb0b83d53c4233a1755617ef71e2df3fbb1f5ce57991163e06",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_resource_budgeter.py",
+      "source": "tests/test_resource_budgeter.py",
+      "original_sha256": "5c90fbc8f925ef4a6db3ded52f789f39afa24337d8b84d0afff049571c3d1da9",
+      "lab_sha256": "3183873fdbd931a5d1c966a21e6d4a70203544fd72cc591c6e1ded067ef19769",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_runtime_event_bus.py",
+      "source": "tests/test_runtime_event_bus.py",
+      "original_sha256": "aa468decdadeb656851e9ac1da3e8df10bafab5d147183518e3433c179c9116e",
+      "lab_sha256": "9d45ed6e6155eed72c9b7d21a075e9f31ee1882cb8627aa73336856a331dcf0c",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_runtime_orchestrator.py",
+      "source": "tests/test_runtime_orchestrator.py",
+      "original_sha256": "6de843a1a3394d65698409f12515dff825eec5797e2dab70b4654a3b26ca2090",
+      "lab_sha256": "085b6e3fc7763ec93cd0810097668684e90299f01bb699c631a96ad4e598e6ff",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_runtime_state_analyzer.py",
+      "source": "tests/test_runtime_state_analyzer.py",
+      "original_sha256": "eb5156ca345c96e2abce232a9da44ab03e263ebdb74e6334f070daa69ff34b75",
+      "lab_sha256": "c64195f0e4454c25b0f9714ac98ae2f9d6d0628ffa2c768becd8bb5c857f8ce5",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_task_preemption_controller.py",
+      "source": "tests/test_task_preemption_controller.py",
+      "original_sha256": "aafc9e6e2baef9e606ce3f2e48f0ebb595c90cae9e06fb13d7ddeb836d1ef4f3",
+      "lab_sha256": "1376249d8e6a7b5fd12c7db9500b02f0547babedc9e607bf4043324ccae6d267",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_task_runtime_contract.py",
+      "source": "tests/test_task_runtime_contract.py",
+      "original_sha256": "48fa171ac667a7cda19104394bbdff25bee69c4b4642bbf43f6bde6e2824211e",
+      "lab_sha256": "ef328bc602f242332c55008f028dd6f3a37c2b9df372b7a3062bb17a1ec4459f",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "tests/test_workload_profiler.py",
+      "source": "tests/test_workload_profiler.py",
+      "original_sha256": "0cf0cb47f4c1735000a50301a4e8f236dad9e51407b2d0db70620e83f5bb0f0c",
+      "lab_sha256": "9a21bb1ddda60c02f359d3445e6bfaf925358b59e8fbbfeaf99a7d98aaa20be0",
+      "changes": [
+        "Omit method test_profiler_does_not_call_llm_or_agent_or_executor (requires live manager and executor imports).",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_agent_registry.py",
+      "source": "tests/test_agent_registry.py",
+      "original_sha256": "30ae681f1effd3320e736feeaaecb0f49953fe219f2895353780ddda89cfb921",
+      "lab_sha256": "d9c0d9cce7e61671145467535243fcd86147cb97bed7989c0b0a0ce96a56372e",
+      "changes": [
+        "Omit lines 9-9 (import subprocess)",
+        "Omit lines 873-920 (test_import_is_side_effect_safe_and_runtime_imports_are_standard_library_only)",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_agent_registry_contract.py",
+      "source": "tests/test_agent_registry_contract.py",
+      "original_sha256": "85658def24e2f2a0cdb4a7f0dae95f91ec35323863ca679c56f498c48cb41063",
+      "lab_sha256": "2894bc67c0db8e40fd9c313b74bead94d12c8fc63b60bba998fb30f300dbacbe",
+      "changes": [
+        "Omit lines 10-10 (import subprocess)",
+        "Omit lines 568-597 (test_import_has_no_runtime_or_io_side_effect_dependencies)",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_cancellation_contract.py",
+      "source": "tests/test_cancellation_contract.py",
+      "original_sha256": "fc0e08e8e61e2b203aacdd913742a4d01d5a07540caf9d1721a56d788d70dfe2",
+      "lab_sha256": "3214fca445045298c5e08afac7e53fd79ede220d6b49296b33e0917081c42a05",
+      "changes": [
+        "Omit lines 10-10 (import subprocess)",
+        "Omit lines 709-730 (test_module_import_has_no_io_thread_or_runtime_side_effects)",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_cancellation_reporting.py",
+      "source": "tests/test_cancellation_reporting.py",
+      "original_sha256": "4bf0d2952f7392dee40cc1cbb5dc4d786dfc34060eae22f762cf33e68a79d08a",
+      "lab_sha256": "757f2a17e7781174325d7aefa1dbc84fc15c537939efaf905c918c9acafb64bb",
+      "changes": [
+        "Omit lines 6-6 (import subprocess)",
+        "Omit lines 19-19 (from core.runtime_logger import RuntimeLogger)",
+        "Omit lines 130-139 (test_passive_reporting_import_does_not_load_manager_agent_or_ui)",
+        "Omit lines 344-363 (test_audit_uses_existing_bounded_logger_and_safe_allow_list)",
+        "Omit lines 460-476 (test_main_composition_has_one_shared_coordinator_event_bus_and_bridge)",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_cancellation_runtime_lifecycle.py",
+      "source": "tests/test_cancellation_runtime_lifecycle.py",
+      "original_sha256": "85cc717406358ad98741a65465e2768fb7adb562866829313fd9425cb076e1ca",
+      "lab_sha256": "216f4e6be99cc5e93080c2252e6094e5f827822e862055f8b543ee05d1b58737",
+      "changes": [
+        "Omit lines 259-304 (test_build_runtime_rolls_back_every_cluster_injection_point)",
+        "Omit lines 307-330 (test_main_exit_keyboard_interrupt_and_exception_paths_always_shutdown)",
+        "Omit lines 333-350 (test_main_composition_has_one_exact_shared_graph_and_rejects_after_quiesce)",
+        "Use an in-memory event sink for shutdown tests.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_immediate_stop_intent.py",
+      "source": "tests/test_immediate_stop_intent.py",
+      "original_sha256": "1800b8e782ba8e66891e3ee79e3ceb2df4b9ce6184f6e6ae97f3283bc366b8da",
+      "lab_sha256": "54963ae96079817fc9a5ee48ff725fa0b1fbb6bd49e8e50b8f57c483e52bb191",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_interruption_cancellation_coordinator.py",
+      "source": "tests/test_interruption_cancellation_coordinator.py",
+      "original_sha256": "ddcb6075d24819c46dbc37d1676d9637162e8f45a62a8cd48f9c174994ae2541",
+      "lab_sha256": "d17dacfcbadb04c741fb781e6afc33a9437e443bab0f3e9b5fda3674d02e9074",
+      "changes": [
+        "Omit lines 9-9 (import subprocess)",
+        "Omit lines 175-189 (test_passive_import_has_no_io_thread_or_optional_imports)",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_parallel_product_body_013_anchors.py",
+      "source": "tests/test_parallel_product_body_013_anchors.py",
+      "original_sha256": "e09137d7d979c6a008b90066589240b5fbb9479b0cc99e594a3439283439a2db",
+      "lab_sha256": "520d17a0e57ccde209ad8776c2f7ceeb230caf04ca47fe93219653a958bd78e1",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_parallel_product_body_013_crash_restart.py",
+      "source": "tests/test_parallel_product_body_013_crash_restart.py",
+      "original_sha256": "f25301e6b60fb4897c0f3f9e8eb7c9b7a205aeed29bbdcf89385b90b27c8e992",
+      "lab_sha256": "c10281855597cdf7506a1e2f533ec5741d0e889a23d956de3549bec842426be0",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_parallel_product_body_013_lineage.py",
+      "source": "tests/test_parallel_product_body_013_lineage.py",
+      "original_sha256": "8b85bad5a13786492a8d0a84d7dad9917cc97c05809faa6f1fedd582231ab26a",
+      "lab_sha256": "eec0f11b7b9229d9774ef97c359eaed4461bf757407d977261c34723910615b7",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_parallel_product_body_013_reconstruction.py",
+      "source": "tests/test_parallel_product_body_013_reconstruction.py",
+      "original_sha256": "95a01530d1a69784b835c4d4548326457ad50ad5eaa74ad1762b5df5a027e656",
+      "lab_sha256": "53cf53f691e849710b77a635451e66e4ed9af90e113b7b55d35e1ec1e7469fce",
+      "changes": [
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_parallel_product_body_013_trajectory_retention_security.py",
+      "source": "tests/test_parallel_product_body_013_trajectory_retention_security.py",
+      "original_sha256": "79185dd386c2809236a02c7a0148041cdc4aa7b8d523dcf7489f351d85b1d732",
+      "lab_sha256": "dc61ef4f80859e78552ef44b4a9ee7f65e695587fd7db625d63294118cf806bc",
+      "changes": [
+        "Omit lines 93-108 (test_raw_secrets_otp_cookie_payment_and_private_message_content_are_rejected)",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_runtime_scheduler.py",
+      "source": "tests/test_runtime_scheduler.py",
+      "original_sha256": "03eae77d7d1668aea32744091e1f1080acaae7dd7c816445a619063a6cfe7728",
+      "lab_sha256": "bfb5a50c94996446e9f77d51d943782284c089a262ed9523299e27abae75e79b",
+      "changes": [
+        "Replace host settings with empty lab settings.",
+        "Replace application test runtime with inert scheduler fixture.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_task_216_4_3_thermal_resource_policy.py",
+      "source": "tests/test_task_216_4_3_thermal_resource_policy.py",
+      "original_sha256": "f609b8473a920605d4db3292ef0752e1972ffbb1aa21d221d0a069aba0e8d7db",
+      "lab_sha256": "40993215f0e066f7e8f964bcb35fd0185c2145641af09c8582db75daab2f755a",
+      "changes": [
+        "Omit lines 11-11 (from core.libre_hardware_monitor_provider import LibreHardwareMonitorProvider)",
+        "Omit lines 22-25 (from hardware_providers.cpu_thermal_adapter import ()",
+        "Omit lines 40-66 (test_persistent_cpu_provider_serializes_concurrent_sample_transactions)",
+        "Omit lines 69-74 (test_cpu_provider_timeout_covers_observed_passive_acquisition_window)",
+        "Omit lines 152-184 (test_cpu_profile_adapter_requires_exact_identity_and_verified_limit)",
+        "Omit lines 432-467 (test_lhm_parser_accepts_cpu_only_typed_sample_and_derives_tjmax)",
+        "Omit lines 470-498 (test_lhm_parser_preserves_observed_false_throttling_capability)",
+        "Omit lines 501-515 (test_lhm_parser_rejects_non_cpu_hardware)",
+        "Use anonymous simulated device identity.",
+        "Add the MPL-2.0 source notice."
+      ]
+    },
+    {
+      "path": "verification/test_task_218_1_model_resource_selection.py",
+      "source": "tests/test_task_218_1_model_resource_selection.py",
+      "original_sha256": "6c9804789977ff3e4a4f84ec6e76321b33c4ecf0a1fc42afaa7011965a37765a",
+      "lab_sha256": "ee14c4dcd758784c2e4b7ab6f044fea8e741dc3ca76ce3b5dec4251df28687ad",
+      "changes": [
+        "Omit lines 42-42 (from validation_program.tools import run_task_216_4_3_mixed_qualification as mixed)",
+        "Omit lines 132-143 (test_predecessor_restored_duties_are_validation_only)",
+        "Use static import for resident model type.",
+        "Import the same resident model class explicitly.",
+        "Add the MPL-2.0 source notice."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Optional backend verification. No third-party dependency for the demos.
+pytest==8.4.2

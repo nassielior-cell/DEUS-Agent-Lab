@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "hardware_tiers": {
+    "MINIMUM": {
+      "cpu": {"assistant_max_percent": 18},
+      "ram": {"assistant_max_mb": 768, "required_free_mb": 2048},
+      "vram": {"assistant_max_mb": 128, "required_free_mb": 512},
+      "workers": {"max_concurrent": 1},
+      "heavy_tasks": {"max_heavy_tasks": 1},
+      "browser": {"max_tabs": 2},
+      "vision": {"quality_limit": "LOW"},
+      "voice": {"quality_limit": "LOW"},
+      "models": {"maximum_model_tier": "SMALL"},
+      "background": {"allow_background_tasks": false},
+      "polling": {"polling_limit": "MINIMAL"},
+      "safety": {"cpu_margin": 35, "ram_margin": 2048, "vram_margin": 512},
+      "reevaluate_after_seconds": 8
+    },
+    "LOW": {
+      "cpu": {"assistant_max_percent": 25},
+      "ram": {"assistant_max_mb": 1536, "required_free_mb": 2048},
+      "vram": {"assistant_max_mb": 256, "required_free_mb": 512},
+      "workers": {"max_concurrent": 2},
+      "heavy_tasks": {"max_heavy_tasks": 1},
+      "browser": {"max_tabs": 3},
+      "vision": {"quality_limit": "LOW"},
+      "voice": {"quality_limit": "MEDIUM"},
+      "models": {"maximum_model_tier": "SMALL"},
+      "background": {"allow_background_tasks": false},
+      "polling": {"polling_limit": "NORMAL"},
+      "safety": {"cpu_margin": 30, "ram_margin": 2048, "vram_margin": 512},
+      "reevaluate_after_seconds": 7
+    },
+    "BALANCED": {
+      "cpu": {"assistant_max_percent": 35},
+      "ram": {"assistant_max_mb": 3072, "required_free_mb": 2048},
+      "vram": {"assistant_max_mb": 1024, "required_free_mb": 1024},
+      "workers": {"max_concurrent": 3},
+      "heavy_tasks": {"max_heavy_tasks": 1},
+      "browser": {"max_tabs": 5},
+      "vision": {"quality_limit": "MEDIUM"},
+      "voice": {"quality_limit": "MEDIUM"},
+      "models": {"maximum_model_tier": "MEDIUM"},
+      "background": {"allow_background_tasks": true},
+      "polling": {"polling_limit": "NORMAL"},
+      "safety": {"cpu_margin": 25, "ram_margin": 2048, "vram_margin": 1024},
+      "reevaluate_after_seconds": 5
+    },
+    "HIGH": {
+      "cpu": {"assistant_max_percent": 45},
+      "ram": {"assistant_max_mb": 6144, "required_free_mb": 3072},
+      "vram": {"assistant_max_mb": 3072, "required_free_mb": 1536},
+      "workers": {"max_concurrent": 5},
+      "heavy_tasks": {"max_heavy_tasks": 2},
+      "browser": {"max_tabs": 8},
+      "vision": {"quality_limit": "HIGH"},
+      "voice": {"quality_limit": "HIGH"},
+      "models": {"maximum_model_tier": "LARGE"},
+      "background": {"allow_background_tasks": true},
+      "polling": {"polling_limit": "FREQUENT"},
+      "safety": {"cpu_margin": 20, "ram_margin": 3072, "vram_margin": 1536},
+      "reevaluate_after_seconds": 4
+    },
+    "WORKSTATION": {
+      "cpu": {"assistant_max_percent": 55},
+      "ram": {"assistant_max_mb": 12288, "required_free_mb": 4096},
+      "vram": {"assistant_max_mb": 8192, "required_free_mb": 2048},
+      "workers": {"max_concurrent": 8},
+      "heavy_tasks": {"max_heavy_tasks": 3},
+      "browser": {"max_tabs": 12},
+      "vision": {"quality_limit": "HIGH"},
+      "voice": {"quality_limit": "HIGH"},
+      "models": {"maximum_model_tier": "VERY_LARGE"},
+      "background": {"allow_background_tasks": true},
+      "polling": {"polling_limit": "FREQUENT"},
+      "safety": {"cpu_margin": 18, "ram_margin": 4096, "vram_margin": 2048},
+      "reevaluate_after_seconds": 4
+    }
+  },
+  "runtime_state_overrides": {
+    "IDLE": {
+      "multipliers": {"cpu": 1.1, "ram": 1.1, "vram": 1.1},
+      "required_free_mb": {"ram": 1.0, "vram": 1.0},
+      "worker_delta": 1,
+      "browser_tab_delta": 1,
+      "reevaluate_after_seconds": 10
+    },
+    "NORMAL": {
+      "multipliers": {"cpu": 1.0, "ram": 1.0, "vram": 1.0},
+      "required_free_mb": {"ram": 1.0, "vram": 1.0},
+      "reevaluate_after_seconds": 5
+    },
+    "BUSY": {
+      "multipliers": {"cpu": 0.75, "ram": 0.8, "vram": 0.85},
+      "required_free_mb": {"ram": 1.25, "vram": 1.15},
+      "max_workers": 3,
+      "max_heavy_tasks": 1,
+      "polling_limit": "NORMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "GAMING": {
+      "multipliers": {"cpu": 0.45, "ram": 0.55, "vram": 0.35},
+      "required_free_mb": {"ram": 1.6, "vram": 2.0},
+      "max_workers": 2,
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 2,
+      "vision_quality_limit": "LOW",
+      "voice_quality_limit": "MEDIUM",
+      "maximum_model_tier": "SMALL",
+      "allow_background_tasks": false,
+      "polling_limit": "MINIMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "CREATIVE_WORK": {
+      "multipliers": {"cpu": 0.65, "ram": 0.75, "vram": 0.55},
+      "required_free_mb": {"ram": 1.35, "vram": 1.75},
+      "max_workers": 3,
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 4,
+      "vision_quality_limit": "MEDIUM",
+      "maximum_model_tier": "MEDIUM",
+      "polling_limit": "NORMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "DEVELOPMENT": {
+      "multipliers": {"cpu": 0.8, "ram": 0.85, "vram": 0.9},
+      "required_free_mb": {"ram": 1.2, "vram": 1.1},
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 6,
+      "maximum_model_tier": "LARGE",
+      "polling_limit": "NORMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "BATTERY_SAVER": {
+      "multipliers": {"cpu": 0.45, "ram": 0.65, "vram": 0.7},
+      "required_free_mb": {"ram": 1.5, "vram": 1.25},
+      "max_workers": 2,
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 3,
+      "vision_quality_limit": "LOW",
+      "voice_quality_limit": "LOW",
+      "maximum_model_tier": "SMALL",
+      "allow_background_tasks": false,
+      "polling_limit": "MINIMAL",
+      "reevaluate_after_seconds": 3
+    },
+    "MEMORY_PRESSURE": {
+      "multipliers": {"cpu": 0.65, "ram": 0.45, "vram": 0.85},
+      "required_free_mb": {"ram": 2.0, "vram": 1.2},
+      "max_workers": 2,
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 2,
+      "vision_quality_limit": "LOW",
+      "maximum_model_tier": "SMALL",
+      "allow_background_tasks": false,
+      "polling_limit": "MINIMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "GPU_PRESSURE": {
+      "multipliers": {"cpu": 0.75, "ram": 0.85, "vram": 0.35},
+      "required_free_mb": {"ram": 1.15, "vram": 2.25},
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 3,
+      "vision_quality_limit": "LOW",
+      "maximum_model_tier": "SMALL",
+      "allow_background_tasks": false,
+      "polling_limit": "MINIMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "THERMAL_PRESSURE": {
+      "multipliers": {"cpu": 0.4, "ram": 0.75, "vram": 0.55},
+      "required_free_mb": {"ram": 1.4, "vram": 1.5},
+      "max_workers": 2,
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 2,
+      "vision_quality_limit": "LOW",
+      "voice_quality_limit": "LOW",
+      "maximum_model_tier": "SMALL",
+      "allow_background_tasks": false,
+      "polling_limit": "MINIMAL",
+      "reevaluate_after_seconds": 2
+    },
+    "CRITICAL": {
+      "multipliers": {"cpu": 0.25, "ram": 0.25, "vram": 0.2},
+      "required_free_mb": {"ram": 3.0, "vram": 3.0},
+      "max_cpu_percent": 10,
+      "max_ram_mb": 512,
+      "max_vram_mb": 128,
+      "max_workers": 1,
+      "max_heavy_tasks": 1,
+      "max_browser_tabs": 1,
+      "vision_quality_limit": "MINIMAL",
+      "voice_quality_limit": "MINIMAL",
+      "maximum_model_tier": "SMALL",
+      "allow_background_tasks": false,
+      "polling_limit": "MINIMAL",
+      "reevaluate_after_seconds": 1
+    }
+  },
+  "foreground_overrides": {
+    "GAME": "GAMING",
+    "CREATIVE": "CREATIVE_WORK",
+    "DEVELOPMENT": "DEVELOPMENT"
+  },
+  "usage_pressure": {
+    "assistant_high_usage_fraction": 0.8,
+    "user_cpu_pressure_percent": 70,
+    "user_gpu_pressure_percent": 75,
+    "user_ram_pressure_mb": 8192,
+    "user_vram_pressure_mb": 4096,
+    "pressure_multiplier": 0.8,
+    "browser_tab_pressure_count": 20
+  }
+}

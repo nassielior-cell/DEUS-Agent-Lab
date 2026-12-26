@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>DEUS · Interactive desktop prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark" data-motion="full" data-scale="100">
+  <a class="skip-link" href="#page-content">Skip to content</a>
+  <div class="prototype-banner" role="status">
+    <span class="banner-dot" aria-hidden="true"></span>
+    <strong>DEUS · Simulated prototype</strong>
+    <span class="subtitle">No live accounts or actions. Choose a scenario to explore.</span>
+    <a href="https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.0.0/desktop_demo/web" rel="noreferrer">Source · MPL 2.0</a>
+  </div>
+
+  <div class="app-shell">
+    <div id="nav-shade" hidden></div>
+    <aside class="sidebar" id="side-nav" aria-label="Primary navigation">
+      <div class="brand-lockup">
+        <div class="eye-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <div class="brand-name">Deus</div>
+          <div class="brand-caption">Local companion</div>
+        </div>
+        <button class="icon-button mobile-only" type="button" id="nav-close" aria-label="Close navigation">×</button>
+      </div>
+
+      <nav id="primary-nav" class="nav-groups" aria-label="Deus sections"></nav>
+
+      <div class="sidebar-footer">
+        <button class="presence-card" type="button" data-route="capabilities" aria-label="Open capabilities and availability">
+          <span class="presence-orb" aria-hidden="true"></span>
+          <span>
+            <strong>Local core ready</strong>
+            <small>Prototype fixture · offline</small>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button id="mobile-nav-toggle" aria-controls="side-nav" class="icon-button mobile-only" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <span id="breadcrumb">Home</span>
+          <span class="truth-pill truth-simulated">Prototype only</span>
+        </div>
+        <div class="topbar-actions">
+          <label class="scenario-control">
+            <span class="sr-only">Prototype scenario</span>
+            <select id="scenario-select" dir="ltr" lang="en" aria-label="Choose a representative prototype scenario"></select>
+          </label>
+          <button id="language-toggle" class="text-button" type="button" aria-label="Switch interface language">עברית</button>
+          <button id="appearance-toggle" aria-controls="appearance-panel" class="icon-button" type="button" aria-label="Open appearance settings" aria-expanded="false">◐</button>
+          <button class="avatar-button" type="button" data-route="profile" aria-label="Open profile">EN</button>
+        </div>
+      </header>
+
+      <section id="appearance-panel" class="appearance-panel" aria-label="Appearance and accessibility" hidden>
+        <div class="panel-group">
+          <span class="field-label">Theme</span>
+          <div class="segmented" role="group" aria-label="Theme">
+            <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-choice="contrast" aria-pressed="false">High contrast</button>
+          </div>
+        </div>
+        <div class="panel-group">
+          <span class="field-label">Motion</span>
+          <button id="motion-toggle" class="switch-row" type="button" role="switch" aria-checked="false">
+            <span>Reduce motion</span><span class="switch-track" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <div class="panel-group">
+          <label class="field-label" for="text-scale">Text size</label>
+          <select id="text-scale">
+            <option value="100">100%</option>
+            <option value="150">150%</option>
+            <option value="200">200%</option>
+          </select>
+        </div>
+      </section>
+
+      <div id="page-content" class="page" tabindex="-1"></div>
+      <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+  <section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="Close dialog">×</button>
+    <div id="dialog-content"></div>
+  </section>
+
+  <script src="fixture-data.generated.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
