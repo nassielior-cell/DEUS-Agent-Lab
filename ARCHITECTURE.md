@@ -1,5 +1,20 @@
 # How a request moves through the lab
 
+## Background document review
+
+[background.py](background.py) runs the original Python decision components in isolation. The lab supplies a four-step dependency chain and a hypothetical heavy batch with no model demand. Each preset is an independent observation on the same invented 32 GiB computer. The temperature adapter supplies a value where the extracted telemetry mapper normally emits `None`. Stabilization delays in the state analyzer are set to zero for this experiment.
+
+| Stage | What runs | What to inspect |
+|---|---|---|
+| Classify | [Analyzer](core/runtime_state_analyzer.py) and [budgeter](core/resource_budgeter.py) | An active game cuts the worker ceiling from five to two. |
+| Admit | [Admission controller](core/admission_controller.py) and [scheduler](agents/scheduler_agent.py) | The next heavy step queues under gaming. Memory pressure allows reduction. Thermal and critical pressure defer new work. The scheduler previews the dependency order with an inert control adapter. |
+| Recover | [Gaming policy](core/gaming_runtime_policy.py) | Admission can allow full work before the gaming guard clears. The first stable reading keeps reduced settings. The second releases them. Waiting through this interval is a demo choice. |
+| Preserve progress | [Preemption controller](core/task_preemption_controller.py) | A separate synthetic running task reaches a safe point after its first step. Pause and resume retain the checkpoint ID. This tests in-memory metadata. |
+
+The [generated replay](product-demo/policy.js) connects these runs to the [browser](product-demo/home.js). A demonstration timer selects samples. Manual choices replace the current sample. Recovery always replays the two post-game readings. A held step retains its position in the tab. The browser compares four structured fields with explicit minimum or maximum rules, then picks the lightest qualifying recorder. Timings, simulated background work and the connection between the samples and documents are lab additions. There is no live sensor, language model, file parser, worker or durable storage.
+
+The November 2026 DEUS Personal development build used a WinUI Home view with an embedded Eye. The browser follows its layout and colors. The three image sheets are isolated captures from the original C++ animation and HLSL shaders using software Direct3D with no sound input. The browser selects idle, working or paused footage according to demo status. The original desktop overlay, speech response, controls and runtime remain private. [Earlier interfaces](desktop_demo/README.md) are kept separately.
+
 ## Replay a queue
 
 ```mermaid

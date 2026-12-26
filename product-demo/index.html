@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DEUS · Background document review</title>
+<link rel="stylesheet" href="home.css">
+<script src="policy.js" defer></script>
+<script src="home.js" defer></script>
+</head>
+<body>
+<header><nav>
+  <a href="https://nassielior-cell.github.io/DEUS-Agent-Lab/"><strong>DEUS</strong> <span id="project"></span></a>
+  <span id="notice"></span>
+  <button id="lang" lang="he">עברית</button>
+</nav></header>
+<main>
+<noscript>This interactive sample requires JavaScript. נדרש JavaScript כדי להפעיל את ההדגמה.</noscript>
+<section class="hero">
+  <div>
+    <div id="state" class="tag"></div>
+    <h1 id="title"></h1>
+    <p id="ask"></p>
+    <div class="actions">
+      <button class="primary" id="start"></button>
+      <button id="pause" hidden></button>
+      <button id="cancel" hidden></button>
+      <button id="view" class="primary" hidden></button>
+      <button id="sources" aria-haspopup="dialog"></button>
+      <button id="reset" hidden></button>
+    </div>
+  </div>
+  <figure>
+    <canvas id="eye" width="224" height="224" aria-hidden="true"></canvas>
+    <button id="motion"></button>
+  </figure>
+</section>
+<section class="work">
+  <div class="heading">
+    <h2 id="workTitle" role="status"></h2>
+    <span id="count"></span>
+  </div>
+  <ol id="plan"><li></li><li></li><li></li><li></li></ol>
+  <p id="continuity"></p>
+</section>
+<section class="conditions">
+  <div class="heading"><h2 id="conditionsTitle"></h2><button id="auto" aria-pressed="true"></button></div>
+  <div id="presets" role="group" aria-labelledby="conditionsTitle">
+    <button id="normal"></button><button id="gaming"></button><button id="memory"></button>
+    <button id="thermal"></button><button id="critical"></button><button id="recovery"></button>
+  </div>
+  <div class="outcome">
+    <div aria-live="polite" aria-atomic="true">
+      <h3 id="decision"></h3>
+      <p id="reason"></p>
+    </div>
+    <div class="metrics" dir="ltr"></div>
+  </div>
+  <p id="sourceLine"></p>
+</section>
+<section id="report" tabindex="-1" hidden>
+  <div class="heading"><h2 id="reportTitle"></h2><button id="download" class="primary"></button></div>
+  <h3 id="result"></h3>
+  <p id="findings"></p>
+  <div id="grid"></div>
+  <p id="references"></p>
+  <button id="reopen" aria-haspopup="dialog"></button>
+</section>
+<details id="notes">
+  <summary></summary>
+  <p id="adapter"></p>
+  <p id="technical" dir="ltr" lang="en"></p>
+  <p id="limits"></p>
+  <p id="history"></p>
+  <a id="issues" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/blob/v1.1.0/KNOWN_ISSUES.md"></a>
+</details>
+</main>
+<footer>
+  <a id="code" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/tree/v1.1.0"></a>
+  <a id="media" href="https://github.com/nassielior-cell/DEUS-Agent-Lab/blob/v1.1.0/THIRD_PARTY_NOTICES.md"></a>
+</footer>
+<dialog id="documents" aria-labelledby="inputTitle">
+  <div class="heading"><h2 id="inputTitle"></h2><button id="close" autofocus></button></div>
+  <p id="context"></p>
+  <div id="papers"></div>
+  <label for="hours" id="target"></label>
+  <div class="actions">
+    <input id="hours" dir="ltr" inputmode="numeric" maxlength="8" aria-describedby="range">
+    <button id="apply" class="primary"></button>
+  </div>
+  <p id="range"></p>
+  <p id="error" role="alert"></p>
+</dialog>
+</body>
+</html>

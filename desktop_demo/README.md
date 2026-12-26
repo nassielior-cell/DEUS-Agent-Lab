@@ -2,6 +2,8 @@
 
 These examples adapt two DEUS interfaces from August 2026. Historical names such as LocalAgent remain in some policy labels and identifiers. They run independently. Neither launches the product runtime.
 
+[Current browser demonstration](https://nassielior-cell.github.io/DEUS-Agent-Lab/demo/) · [August prototype screenshot](../docs/desktop.png)
+
 ## Run the desktop slice
 
 Use Python 3.10 or later with Tk 8.6 and a graphical session. Run these commands at the repository root. The first command also works without a display or Tk.
